@@ -63,10 +63,10 @@ namespace Nox.Avatars.AutoHand {
 			// enabled — otherwise they stay on their avatar-skeleton layer and collide with
 			// nothing (or with the wrong things).
 			ah.SetLayerRecursive(
-				anchorGo.transform, 
+				anchorGo.transform,
 				LayerMask.NameToLayer(
-					ah.left 
-						? AHand.leftHandLayerName 
+					ah.left
+						? AHand.leftHandLayerName
 						: AHand.rightHandLayerName
 				)
 			);
@@ -223,22 +223,18 @@ namespace Nox.Avatars.AutoHand {
 		}
 
 		/// <summary>
-		/// Adds a CapsuleCollider to each phalanx bone.
+		/// Adds a CapsuleCollider to each phalanx bone and a SphereCollider at the finger tip.
 		/// Skips bones that already have a Collider component.
-		/// <para>
-		/// No SphereCollider is added at the finger tip (the « poke » spheres): the distal bone
-		/// capsule already covers the tip. Hands coming from an avatar bundle built with an older
-		/// version of this file may still carry one — it is disabled (not destroyed, so AutoHand's
-		/// cached references stay valid) instead of being left active.
-		/// </para>
 		/// </summary>
 		private static void SetupFingerColliders(IFinger finger) {
 			AddBoneCapsule(finger.Proximal, finger.Intermediate, finger.TipRadius);
 			AddBoneCapsule(finger.Intermediate, finger.Distal, finger.TipRadius);
 			AddBoneCapsule(finger.Distal, finger.Tip, finger.TipRadius);
 
-			if (finger.Tip != null && finger.Tip.TryGetComponent<Collider>(out var c))
-				c.enabled = false;
+			if (finger.Tip != null && !finger.Tip.HasComponent<Collider>()) {
+				var sphere = finger.Tip.gameObject.AddComponent<SphereCollider>();
+				sphere.radius = Mathf.Max(finger.TipRadius, 0.005f);
+			}
 		}
 
 		/// <summary>
