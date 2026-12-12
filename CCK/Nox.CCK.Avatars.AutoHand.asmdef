@@ -3,8 +3,7 @@
   "rootNamespace": "",
   "references": [
     "Nox.CCK",
-    "AutoHandAssembly"
-  ],
+    "AutoHandAssembly"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

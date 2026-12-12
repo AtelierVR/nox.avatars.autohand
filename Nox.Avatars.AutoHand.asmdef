@@ -4,13 +4,13 @@
   "references": [
     "Nox.CCK",
     "Nox.Avatars",
+    "Nox.CCK.Assets",
     "Nox.Avatars.Rigging",
     "Nox.Avatars.Parameters",
     "Nox.CCK.Avatars.Rigging",
     "Nox.Avatars.Hand",
     "Nox.CCK.Avatars.Hand",
-    "AutoHandAssembly"
-  ],
+    "AutoHandAssembly"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
@@ -29,3 +29,4 @@
   ],
   "noEngineReferences": false
 }
+
